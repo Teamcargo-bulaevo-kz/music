@@ -82,5 +82,29 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <!-- Frend Connect: голосовые команды этого приложения для ассистента Frend -->
+        <activity
+            android:name=".FrendConnectActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="com.frend.action.COMMAND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.frend.capabilities" android:value='[{"command":"open","title":"Открыть Harmonia","ui":true,"phrases":["открой гармонию","открой harmonia","открой плеер гармония"]},{"command":"player","title":"Экран плеера Harmonia","ui":true,"phrases":["покажи плеер гармонии","гармония что играет на экране"]},{"command":"status","title":"Что играет в Harmonia","ui":false,"phrases":["что играет в гармонии","гармония что играет"]},{"command":"pause","title":"Пауза в Harmonia","ui":false,"phrases":["пауза в гармонии","гармония пауза","останови гармонию"]},{"command":"resume","title":"Продолжить в Harmonia","ui":false,"phrases":["продолжи в гармонии","гармония играй","гармония продолжи"]},{"command":"next","title":"Следующий трек в Harmonia","ui":false,"phrases":["следующий трек в гармонии","гармония дальше","гармония следующий"]},{"command":"prev","title":"Предыдущий трек в Harmonia","ui":false,"phrases":["предыдущий трек в гармонии","гармония назад"]},{"command":"like","title":"Лайк треку в Harmonia","ui":false,"phrases":["лайкни в гармонии","гармония лайк"]},{"command":"stop","title":"Стоп в Harmonia","ui":false,"phrases":["стоп гармония","выключи гармонию"]}]' />
+            <meta-data android:name="com.frend.about" android:value="Harmonia — плеер музыки с телефона: определяет настроение, темп и энергию треков, моя волна, лайки, обложки." />
+        </activity>
+
+        <receiver
+            android:name=".FrendConnectReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.frend.action.COMMAND" />
+            </intent-filter>
+            <meta-data android:name="com.frend.capabilities" android:value='[{"command":"open","title":"Открыть Harmonia","ui":true,"phrases":["открой гармонию","открой harmonia","открой плеер гармония"]},{"command":"player","title":"Экран плеера Harmonia","ui":true,"phrases":["покажи плеер гармонии","гармония что играет на экране"]},{"command":"status","title":"Что играет в Harmonia","ui":false,"phrases":["что играет в гармонии","гармония что играет"]},{"command":"pause","title":"Пауза в Harmonia","ui":false,"phrases":["пауза в гармонии","гармония пауза","останови гармонию"]},{"command":"resume","title":"Продолжить в Harmonia","ui":false,"phrases":["продолжи в гармонии","гармония играй","гармония продолжи"]},{"command":"next","title":"Следующий трек в Harmonia","ui":false,"phrases":["следующий трек в гармонии","гармония дальше","гармония следующий"]},{"command":"prev","title":"Предыдущий трек в Harmonia","ui":false,"phrases":["предыдущий трек в гармонии","гармония назад"]},{"command":"like","title":"Лайк треку в Harmonia","ui":false,"phrases":["лайкни в гармонии","гармония лайк"]},{"command":"stop","title":"Стоп в Harmonia","ui":false,"phrases":["стоп гармония","выключи гармонию"]}]' />
+            <meta-data android:name="com.frend.about" android:value="Harmonia — плеер музыки с телефона: определяет настроение, темп и энергию треков, моя волна, лайки, обложки." />
+        </receiver>
     </application>
 </manifest>

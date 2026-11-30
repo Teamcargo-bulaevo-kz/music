@@ -53,3 +53,21 @@ GitHub Actions (`Build`): тесты и отладочный APK при пуше
 Локально: `gradle testDebugUnitTest assembleDebug` (Gradle 8.13, JDK 17).
 
 В отладочной сборке в меню ⋮ есть пункт «Размер окна (для отладки)».
+
+## Frend Connect — голосовые команды через ассистента Frend
+
+Приложение подключено к ассистенту [Frend](https://github.com/Teamcargo-bulaevo-kz/Frend): он сам находит его на телефоне, знает его команды и выполняет их голосом.
+Вход — невидимый экран `FrendConnectActivity` (действие `com.frend.action.COMMAND`, extra `command`), список команд — в `AndroidManifest.xml` (`com.frend.capabilities`).
+Тихие команды (без открытия экрана) выполняет `FrendConnectReceiver` и отвечает ассистенту текстом.
+
+| Команда | Что делает | Как попросить |
+|---|---|---|
+| `open` | Открыть Harmonia | открой гармонию |
+| `player` | Экран плеера Harmonia | покажи плеер гармонии |
+| `status` | Что играет в Harmonia | что играет в гармонии |
+| `pause` | Пауза в Harmonia | пауза в гармонии |
+| `resume` | Продолжить в Harmonia | продолжи в гармонии |
+| `next` | Следующий трек в Harmonia | следующий трек в гармонии |
+| `prev` | Предыдущий трек в Harmonia | предыдущий трек в гармонии |
+| `like` | Лайк треку в Harmonia | лайкни в гармонии |
+| `stop` | Стоп в Harmonia | стоп гармония |
